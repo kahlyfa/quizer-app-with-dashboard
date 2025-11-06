@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Initialize Sample Questions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-green-500 via-blue-500 to-orange-500 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full text-center">
+        <h1 class="text-2xl font-bold text-gray-900 mb-4">Initialize Sample Questions</h1>
+        <p class="text-gray-600 mb-6">Click the button below to add 5 sample questions to your quiz for testing.</p>
+
+        <button
+            id="initBtn"
+            class="bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-white font-bold py-3 px-8 rounded-lg transition transform hover:scale-105 shadow-lg"
+        >
+            Add Sample Questions
+        </button>
+
+        <div id="message" class="mt-6 hidden">
+            <p class="text-green-600 font-semibold">✓ Questions added successfully!</p>
+            <a href="index.html" class="inline-block mt-4 text-blue-600 hover:text-blue-700 font-medium">
+                Go to Quiz →
+            </a>
+            <br>
+            <a href="admin.html" class="inline-block mt-2 text-indigo-600 hover:text-indigo-700 font-medium text-sm">
+                View in Admin Dashboard →
+            </a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('initBtn').addEventListener('click', function() {
+            const sampleQuestions = [
+                {
+                    id: Date.now(),
+                    question: "What is the capital of France?",
+                    options: {
+                        A: "London",
+                        B: "Berlin",
+                        C: "Paris",
+                        D: "Madrid"
+                    },
+                    correctAnswer: "C",
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: Date.now() + 1,
+                    question: "Which planet is known as the Red Planet?",
+                    options: {
+                        A: "Venus",
+                        B: "Mars",
+                        C: "Jupiter",
+                        D: "Saturn"
+                    },
+                    correctAnswer: "B",
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: Date.now() + 2,
+                    question: "What is the largest ocean on Earth?",
+                    options: {
+                        A: "Atlantic Ocean",
+                        B: "Indian Ocean",
+                        C: "Arctic Ocean",
+                        D: "Pacific Ocean"
+                    },
+                    correctAnswer: "D",
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: Date.now() + 3,
+                    question: "Who wrote 'Romeo and Juliet'?",
+                    options: {
+                        A: "Charles Dickens",
+                        B: "William Shakespeare",
+                        C: "Jane Austen",
+                        D: "Mark Twain"
+                    },
+                    correctAnswer: "B",
+                    createdAt: new Date().toISOString()
+                },
+                {
+                    id: Date.now() + 4,
+                    question: "What is the smallest prime number?",
+                    options: {
+                        A: "0",
+                        B: "1",
+                        C: "2",
+                        D: "3"
+                    },
+                    correctAnswer: "C",
+                    createdAt: new Date().toISOString()
+                }
+            ];
+
+            // Save to localStorage
+            localStorage.setItem('quizQuestions', JSON.stringify(sampleQuestions));
+            localStorage.setItem('lastModified', new Date().toISOString());
+
+            // Show success message
+            this.classList.add('hidden');
+            document.getElementById('message').classList.remove('hidden');
+        });
+    </script>
+</body>
+</html>
